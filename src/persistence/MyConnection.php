@@ -18,8 +18,8 @@ class MyConnection
     }
     private function __construct(
         string $host = "localhost",
-        string $database = "proyectoupemor",
-        string $user = "diego",
+        string $database = "musical",
+        string $user = "mariana",
         string $password = "123",
         int $port = 3306
     ) {
@@ -55,11 +55,24 @@ class MyConnection
         return $this->pdo;
     }
     //Metodo de consultas SELECT
+    private function bindParams(array $params): array
+    {
+        $normalized = [];
+        foreach ($params as $key => $value) {
+            if (is_string($key) && $key !== "" && $key[0] !== ":") {
+                $normalized[":" . $key] = $value;
+            } else {
+                $normalized[$key] = $value;
+            }
+        }
+        return $normalized;
+    }
+
     public function query(string $sql, array $params = []): array
     {
         try {
             $stmt = $this->connect()->prepare($sql);
-            $stmt->execute($params);
+            $stmt->execute($this->bindParams($params));
             return $stmt->fetchAll();
         } catch (Exception $ex) {
             SimpleLogger::getInstance()->error("Se ha generado un error al procesar la funcion query", ["error" => $ex->getMessage(), "clase" => get_class($this)]);
@@ -71,7 +84,7 @@ class MyConnection
     {
         try {
             $stmt = $this->connect()->prepare($sql);
-            $stmt->execute($params);
+            $stmt->execute($this->bindParams($params));
             return $stmt->rowCount();
         } catch (Exception $ex) {
             SimpleLogger::getInstance()->error("Se ha generado un error al procesar la funcion execute", ["error" => $ex->getMessage(), "clase" => get_class($this)]);

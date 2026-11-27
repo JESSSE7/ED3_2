@@ -37,7 +37,7 @@ class ControllerDegree extends Controller
     }
     public function new(): void
     {
-        $titleDlg = "Agregar información de oferta academica";
+        $titleDlg = "Agregar genero";
         $objDegree = new Degree();
         $errors = [];
 
@@ -62,7 +62,7 @@ class ControllerDegree extends Controller
     }
     public function edit(): void
     {
-        $titleDlg = "Editar información de oferta academica";
+        $titleDlg = "Editar genero";
         $objDegree = new Degree();
         $errors = [];
 

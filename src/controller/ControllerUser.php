@@ -45,19 +45,24 @@ class ControllerUser extends Controller
 
         try {
             if (!empty($_POST)) {
-                $objUser->setId($_POST["id"]);
+                $objUser->setId((int) $_POST["id"]);
                 $objUser->setName($_POST["name"]);
                 $objUser->setEmail($_POST["email"]);
                 $objUser->setPhone($_POST["phone"]);
                 $objUser->setPassword($_POST["password"]);
                 if ($objUser->getId() === 0) {
-                    $passwordSeguro = password_hash($_POST["password"], PASSWORD_DEFAULT);
-                    $objUser->setPassword($passwordSeguro);
+                    $objUser->setPassword(password_hash($_POST["password"], PASSWORD_DEFAULT));
                 } else {
                     $objUser->setPassword($_POST["password"]);
                 }
-                $this->getInstance()->save($objUser);
-                header("Location: ./main");
+                $this->save($objUser);
+                SimpleLogger::getInstance()->info("Usuario guardado", ["email" => $objUser->getEmail()]);
+                if (!headers_sent()) {
+                    header("Location: ./main");
+                } else {
+                    echo "<script>window.location.href='./main';</script>";
+                }
+                exit;
 
                 /*if (!headers_sent()) {
                     header("Location: ./main");
@@ -81,7 +86,7 @@ class ControllerUser extends Controller
 
         try {
             if (!empty($_POST)) {
-                $objUser = $this->getInstance()->getRepository()->getById($_POST["id"]);
+                $objUser = $this->getRepository()->getById((int) $_POST["id"]);
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
@@ -121,29 +126,19 @@ class ControllerUser extends Controller
                 if ($user === null) {
                     throw new Exception("No se ha encontrado el usuario");
                 }
-                //Validamos la contraseña
-                //ERROR INTENCIONAL:
-                //1) password_hash() genera un hash NUEVO con salt aleatorio, por lo que
-                //   nunca sera igual al hash guardado en la BD. Para comparar se debe
-                //   usar password_verify($password, $hashGuardado).
-                //2) "!$passwordSeguro === $user->getPassword()" se evalua como
-                //   "(!$passwordSeguro) === $user->getPassword()" porque "!" tiene mas
-                //   precedencia que "===". El hash es un string no vacio, entonces
-                //   !$passwordSeguro es false y "false === hash" siempre es false:
-                //   la condicion nunca entra y CUALQUIER contraseña permite el login.
-                //FORMA CORRECTA (arreglo):
-                //if (!password_verify($password, $user->getPassword())) {
-                //    throw new Exception("Contraseña incorrecta");
-                //}
-                $passwordSeguro = password_hash($password, PASSWORD_DEFAULT);
-                if (!$passwordSeguro === $user->getPassword()) {
+                if (!password_verify($password, $user->getPassword())) {
                     throw new Exception("Contraseña incorrecta");
                 }
-                // Se ha encontrado el usuario
-                header("Location: ./");
                 $_SESSION["userName"] = $user->getName();
                 $_SESSION["userEmail"] = $user->getEmail();
                 $_SESSION["login"] = 1;
+                SimpleLogger::getInstance()->info("Inicio de sesion", ["email" => $email]);
+                if (!headers_sent()) {
+                    header("Location: ../");
+                } else {
+                    echo "<script>window.location.href='../';</script>";
+                }
+                exit;
             }
         } catch (Exception $ex) {
             $errors[] = $ex->getMessage();
@@ -153,7 +148,13 @@ class ControllerUser extends Controller
 
     public function logout()
     {
+        SimpleLogger::getInstance()->info("Cierre de sesion", ["email" => $_SESSION["userEmail"] ?? ""]);
         session_destroy();
-        header("Location: ../");
+        if (!headers_sent()) {
+            header("Location: ../");
+        } else {
+            echo "<script>window.location.href='../';</script>";
+        }
+        exit;
     }
 }

@@ -1,38 +1,32 @@
-<section id="usuarios" class="py-5 bg-light border-top">
-    <!-- oferta -->
+<section id="usuarios" class="py-5">
     <div class="container">
-        <div class="text-center max-w-700 mx-auto mb-4">
-            <h2 class="h3 fw-bold text-dark mb-2"> Login de Usuarios</h2>
-            <p class="text-muted">Proporciona los datos para autenticarte con tus credenciales de acceso</p>
-            <!-- Sección de errores -->
+        <div class="text-center mx-auto mb-4">
+            <h2 class="h3 fw-bold mb-2">Iniciar sesion</h2>
+            <p>Ingresa tu correo y contrasena para acceder a Harmonia</p>
             <p class="text-error">
-                <?php
-                foreach ($errors as $error) { ?>
+                <?php foreach ($errors as $error) { ?>
             <h5 style="color: #F54927;"><?= $error ?></h5>
-            <?php
-                } ?>
+            <?php } ?>
             </p>
             <form method="post" action="./login">
                 <div class="row justify-content-center mt-3">
                     <div class="col-md-6">
                         <input type="email" id="email" name="email" class="form-control"
-                            placeholder="Proporciona el correo electrónico" value="<?= $email ?>" required>
+                            placeholder="Correo electronico" value="<?= htmlspecialchars($email) ?>" required>
                     </div>
                 </div>
                 <div class="row justify-content-center mt-3">
                     <div class="col-md-6">
                         <input type="password" id="password" name="password" class="form-control"
-                            placeholder="Proporciona la contraseña" value="<?= $password ?>" required>
+                            placeholder="Contrasena" value="<?= htmlspecialchars($password) ?>" required>
                     </div>
                 </div>
                 <div class="row justify-content-center mt-3">
                     <div class="col-md-2">
-                        <input type="submit" class="btn btn-outline-primary" value="Login">
+                        <input type="submit" class="btn-solid theme-accent" value="Entrar">
                     </div>
                     <div class="col-md-2">
-                        <a href="../">
-                            <input type="button" class="btn btn-outline-secondary" value="Cancelar">
-                        </a>
+                        <a href="../" class="btn-solid theme-accent">Cancelar</a>
                     </div>
                 </div>
             </form>

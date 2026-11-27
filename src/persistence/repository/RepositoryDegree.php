@@ -10,8 +10,8 @@ class RepositoryDegree extends Repository
     {
         $obj = new Degree();
         $obj->setId($row["id"]);
-        $obj->setName($row["name"]);
-        $obj->setDescription($row["description"]);
+        $obj->setName($row["NAME"]);
+        $obj->setDescription($row["DESCRIPTION"]);
         return $obj;
     }
     //convertir un objeto un array la bd entrega esto trabaja con aray

@@ -1,148 +1,296 @@
-/* ==========================================================================
-   Estilos Personalizados - UPEMOR (style.css)
-   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap');
 
 :root {
-  --upemor-green: #006837;
-  --upemor-dark-green: #004d28;
-  --upemor-gold: #ffc107;
-  --upemor-light-gray: #f8f9fa;
-  --upemor-dark-gray: #212529;
+    --crema: #fff7d6;
+    --amarillo: #fff2b2;
+    --dorado: #ffe08a;
+    --azul: #7fa8d6;
+    --azul-claro: #a8c6e7;
+    --texto: #7fa8d6;
+    --fondo: #fff7d6;
 }
 
 body {
-  font-family:
-    "Segoe UI",
-    system-ui,
-    -apple-system,
-    sans-serif;
-  color: #333333;
-  background-color: #ffffff;
-  line-height: 1.6;
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: "Nunito", sans-serif;
 }
 
-/* Personalización de colores Institucionales */
-.bg-primary {
-  background-color: var(--upemor-green) !important;
+.container {
+    max-width: 1200px;
 }
 
-.text-primary {
-  color: var(--upemor-green) !important;
+main > h1:first-child {
+    display: none;
 }
 
-.btn-primary {
-  background-color: var(--upemor-green);
-  border-color: var(--upemor-green);
-  color: #ffffff;
+.harmonia-header {
+    background: linear-gradient(135deg, var(--dorado), var(--amarillo), var(--crema));
+    color: var(--azul);
 }
 
-.btn-primary:hover,
-.btn-primary:focus {
-  background-color: var(--upemor-dark-green);
-  border-color: var(--upemor-dark-green);
-  color: #ffffff;
+.harmonia-header .nav-link,
+.harmonia-header .header-sub {
+    color: var(--azul);
 }
 
-.btn-outline-primary {
-  color: var(--upemor-green);
-  border-color: var(--upemor-green);
+.harmonia-header .nav-link:hover {
+    color: #4d7db3;
+    text-decoration: underline;
 }
 
-.btn-outline-primary:hover {
-  background-color: var(--upemor-green);
-  border-color: var(--upemor-green);
-  color: #ffffff;
-}
-
-/* Clases de apoyo institucionales */
-.bg-upemor {
-  background-color: var(--upemor-green) !important;
-}
-
-.text-upemor {
-  color: var(--upemor-green) !important;
-}
-
-.btn-upemor {
-  background-color: var(--upemor-green);
-  border-color: var(--upemor-green);
-  color: #ffffff;
-}
-
-.btn-upemor:hover {
-  background-color: var(--upemor-dark-green);
-  border-color: var(--upemor-dark-green);
-  color: #ffffff;
-}
-
-/* Logotipo */
 .logo-img {
-  transition: transform 0.3s ease;
+    height: 55px;
+    width: 55px;
+    object-fit: cover;
+    border: 3px solid var(--azul);
 }
 
-.logo-img:hover {
-  transform: scale(1.05);
+.navbar-harmonia {
+    background-color: var(--azul);
 }
 
-/* Enlaces del menú y pie de página */
-.navbar-nav .nav-link {
-  transition: color 0.2s ease;
+.navbar-harmonia .navbar-brand,
+.navbar-harmonia .nav-link {
+    color: #fff;
 }
 
-.navbar-nav .nav-link:hover {
-  color: var(--upemor-gold) !important;
+.navbar-harmonia .nav-link:hover {
+    color: var(--dorado);
 }
 
-.hover-light:hover {
-  color: #ffffff !important;
-  text-decoration: underline;
+.navbar-harmonia .navbar-toggler {
+    border-color: #fff;
 }
 
-.hover-warning:hover {
-  color: var(--upemor-gold) !important;
+.row.mb-4 {
+    margin-bottom: 45px !important;
+    padding: 55px 40px 45px;
+    border-radius: 0 0 30px 30px;
+    background: linear-gradient(135deg, var(--dorado), var(--amarillo), var(--crema));
+    box-shadow: 0 8px 25px rgba(127, 168, 214, 0.22);
+    text-align: center;
 }
 
-/* Sección Hero */
-.hero-section {
-  background: linear-gradient(135deg, var(--upemor-green) 0%, #003319 100%);
-  box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.15);
+h1, h2, h3 {
+    color: var(--azul);
+    font-family: "Baloo 2", sans-serif;
 }
 
-.hero-bg-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(0, 0, 0, 0.3) 100%
-  );
-  pointer-events: none;
+.hero-musica {
+    background: linear-gradient(135deg, var(--dorado), var(--amarillo), var(--crema));
+    box-shadow: 0 8px 25px rgba(127, 168, 214, 0.22);
 }
 
-/* Efectos Hover */
+.badge-harmonia {
+    display: inline-block;
+    background-color: var(--azul);
+    color: #fff;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-weight: 700;
+}
+
+.text-justify {
+    max-width: 850px;
+    margin: 0 auto 25px;
+    color: var(--azul);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.section-cream {
+    background-color: var(--crema);
+}
+
+.card {
+    height: 100%;
+    border: none;
+    border-radius: 22px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 6px 20px rgba(127, 168, 214, 0.16);
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(127, 168, 214, 0.25);
+}
+
+.card-img-top {
+    height: 220px;
+    padding: 14px;
+    object-fit: cover;
+}
+
+.cancion-color {
+    color: var(--azul);
+    font-size: 1.35rem;
+}
+
+.card-body .card-text {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+audio {
+    max-height: 40px;
+}
+
+.btn-solid.theme-accent {
+    background-color: var(--azul);
+    border: 2px solid var(--azul);
+    border-radius: 30px;
+    color: white;
+    font-weight: 700;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-solid.theme-accent:hover {
+    background-color: white;
+    border-color: var(--azul-claro);
+    color: var(--azul);
+    transform: translateY(-2px);
+}
+
+.fresita .cancion-color,
+.bimbi .cancion-color {
+    color: white;
+}
+
+.fresita .card-text,
+.bimbi .card-text {
+    color: #f7f7f7;
+}
+
+.card-title {
+    margin-bottom: 12px;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.card-text {
+    color: #687078;
+    line-height: 1.6;
+}
+
+.mielita .card {
+    background-color: var(--crema);
+}
+
+.mielita .card-img-top {
+    background-color: var(--dorado);
+}
+
+.pompon .card {
+    background-color: var(--amarillo);
+}
+
+.pompon .card-img-top {
+    background-color: var(--azul-claro);
+}
+
+.fresita .card {
+    background-color: var(--azul-claro);
+}
+
+.fresita .card-img-top {
+    background-color: var(--crema);
+}
+
+.chuchin .card {
+    background-color: var(--crema);
+}
+
+.chuchin .card-img-top {
+    background-color: var(--azul);
+}
+
+.migajon .card {
+    background-color: var(--amarillo);
+}
+
+.migajon .card-img-top {
+    background-color: var(--dorado);
+}
+
+.bimbi .card {
+    background-color: var(--azul-claro);
+}
+
+.bimbi .card-img-top {
+    background-color: var(--amarillo);
+}
+
+.jortoncito .card {
+    background-color: var(--crema);
+}
+
+.jortoncito .card-img-top {
+    background-color: var(--azul-claro);
+}
+
+.chispin .card {
+    background-color: var(--amarillo);
+}
+
+.chispin .card-img-top {
+    background-color: var(--crema);
+}
+
+.harmonia-footer {
+    background-color: var(--azul);
+    color: #fff;
+}
+
+.harmonia-footer h2,
+.harmonia-footer h3,
+.harmonia-footer address,
+.harmonia-footer p {
+    color: #fff;
+}
+
+.footer-card {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
 .hover-lift {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .hover-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12) !important;
 }
 
-.hover-primary:hover {
-  color: var(--upemor-green) !important;
+.btn-outline-primary {
+    color: var(--azul);
+    border-color: var(--azul);
 }
 
-/* Clases Útiles */
-.display-none {
-  display: none !important;
+.btn-outline-primary:hover {
+    background-color: var(--azul);
+    border-color: var(--azul);
+    color: #ffffff;
 }
 
-h2 {
-  color: #003319;
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--azul);
+    color: #fff;
+    border-radius: 50%;
+}
+
+.row.g-3 {
+    row-gap: 25px !important;
 }
