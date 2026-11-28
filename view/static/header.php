@@ -13,7 +13,7 @@
                 <?php if (empty($_SESSION["login"])) { ?>
                 <li class="nav-item">
                     <a href="<?= $base ?>/user/login" class="nav-link px-2">
-                        <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar sesion
+                        <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar sesión
                     </a>
                 </li>
                 <li class="nav-item">
@@ -22,7 +22,7 @@
                     </a>
                 </li>
                 <?php } else {
-                    $username = $_SESSION["userName"];
+                    $username = $_SESSION["userName"] ?? "Usuario";
                 ?>
                 <li class="nav-item">
                     <span class="nav-link px-2">
@@ -31,7 +31,7 @@
                 </li>
                 <li class="nav-item">
                     <a href="<?= $base ?>/user/logout" class="nav-link px-2">
-                        <i class="fa-solid fa-right-from-bracket me-1"></i> Cerrar sesion
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Cerrar sesión
                     </a>
                 </li>
                 <?php } ?>

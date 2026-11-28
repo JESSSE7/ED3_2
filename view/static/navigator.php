@@ -1,9 +1,9 @@
-<nav class="navbar navbar-expand-lg navbar-harmonia sticky-top shadow-sm" aria-label="Navegacion principal">
+<nav class="navbar navbar-expand-lg navbar-harmonia sticky-top shadow-sm" aria-label="Navegación principal">
     <div class="container">
-        <h2 class="visually-hidden">Navegacion principal</h2>
+        <h2 class="visually-hidden">Navegación principal</h2>
         <a class="navbar-brand d-lg-none fw-bold" href="<?= $base ?>/">Harmonia</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
-            aria-controls="navbarMain" aria-expanded="false" aria-label="Alternar navegacion">
+            aria-controls="navbarMain" aria-expanded="false" aria-label="Alternar navegación">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarMain">
@@ -15,7 +15,7 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="<?= $base ?>/metricas">
-                        <i class="fa-solid fa-compact-disc me-1"></i> Catalogo
+                        <i class="fa-solid fa-compact-disc me-1"></i> Catálogo
                     </a>
                 </li>
                 <li class="nav-item">
@@ -23,7 +23,7 @@
                         <i class="fa-solid fa-microphone me-1"></i> Artistas
                     </a>
                 </li>
-                <?php if (isset($_SESSION["login"])) { ?>
+                <?php if (!empty($_SESSION["login"])) { ?>
                 <li class="nav-item">
                     <a class="nav-link" href="<?= $base ?>/artist/main">
                         <i class="fa-solid fa-pen me-1"></i> Admin artistas
@@ -31,7 +31,7 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="<?= $base ?>/album/main">
-                        <i class="fa-solid fa-record-vinyl me-1"></i> Albumes
+                        <i class="fa-solid fa-record-vinyl me-1"></i> Álbumes
                     </a>
                 </li>
                 <li class="nav-item">

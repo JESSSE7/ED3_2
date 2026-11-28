@@ -50,19 +50,19 @@
             <div class="col-md-4">
                 <article class="card text-center p-4">
                     <h3 class="h5 mb-1">Integrante 1</h3>
-                    <p class="mb-0">[Nombre completo]</p>
+                    <p class="mb-0">Bustamante Ayala Jesus Antonio</p>
                 </article>
             </div>
             <div class="col-md-4">
                 <article class="card text-center p-4">
                     <h3 class="h5 mb-1">Integrante 2</h3>
-                    <p class="mb-0">[Nombre completo, opcional]</p>
+                    <p class="mb-0">Rodriguez Hernadez Mariana</p>
                 </article>
             </div>
             <div class="col-md-4">
                 <article class="card text-center p-4">
                     <h3 class="h5 mb-1">Integrante 3</h3>
-                    <p class="mb-0">[Nombre completo, opcional]</p>
+                    <p class="mb-0">Pascasio Romero Jessait Emmanuel</p>
                 </article>
             </div>
         </div>
